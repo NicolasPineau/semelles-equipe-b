@@ -1,5 +1,6 @@
 import { produits, filtrerProduits, afficherProduits } from './catalogue.js';
 import { calculerTotal, formaterPrix } from './panier.js';
+import { rechercherPartout } from './recherche.js';
 
 const lignes = [];
 const TVA = 0.2;
@@ -33,8 +34,15 @@ function afficherPanier() {
   document.querySelector('#total-panier').textContent = formaterPrix(calculerTotal(lignes, code));
 }
 
-document.querySelector('#recherche').addEventListener('input', (event) => {
-  afficherProduits(filtrerProduits(produits, event.target.value), listeProduits, ajouterAuPanier);
+document.querySelector('#recherche').addEventListener('input', async (event) => {
+  const texte = event.target.value;
+  let resultats;
+  try {
+    resultats = await rechercherPartout(texte);
+  } catch {
+    resultats = filtrerProduits(produits, texte);
+  }
+  afficherProduits(resultats, listeProduits, ajouterAuPanier);
 });
 
 document.querySelector('#code-promo').addEventListener('input', afficherPanier);
