@@ -28,7 +28,7 @@ main {
   font-size: 1rem;
 }
 
-#liste-produits {
+#listeProduits {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 1rem;
@@ -36,7 +36,7 @@ main {
   list-style: none;
 }
 
-#liste-produits li {
+#listeProduits li {
   padding: 1rem;
   background: #fff;
   border-radius: 8px;
@@ -55,7 +55,7 @@ button {
   cursor: pointer;
 }
 
-#btn-commander {
+#btnCommander {
   background: #3d2c1e;
   color: #fff;
   border: none;
