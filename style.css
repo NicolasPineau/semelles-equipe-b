@@ -60,3 +60,9 @@ button {
   color: #fff;
   border: none;
 }
+
+#form-avis {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 420px;
+}

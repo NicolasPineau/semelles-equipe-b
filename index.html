@@ -17,6 +17,17 @@
     <section class="catalogue">
       <input type="search" id="recherche" placeholder="Rechercher une chaussure…">
       <ul id="liste-produits"></ul>
+
+      <h2>Avis clients</h2>
+      <ul id="liste-avis"></ul>
+      <form id="form-avis">
+        <input name="pseudo" placeholder="Votre pseudo" required>
+        <select name="note">
+          <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+        </select>
+        <textarea name="texte" placeholder="Votre avis" required></textarea>
+        <button>Publier mon avis</button>
+      </form>
     </section>
 
     <aside class="panier">

@@ -1,5 +1,6 @@
 import { produits, filtrerProduits, afficherProduits } from './catalogue.js';
 import { calculerTotal, formaterPrix } from './panier.js';
+import { lireAvis, enregistrerAvis, afficherAvis } from './avis.js';
 
 const lignes = [];
 const TVA = 0.2;
@@ -47,6 +48,19 @@ document.querySelector('#btn-commander').addEventListener('click', () => {
   viderPanier();
 });
 
+document.querySelector('#form-avis').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const formulaire = event.target;
+  const avis = {
+    pseudo: formulaire.pseudo.value,
+    note: formulaire.note.value,
+    texte: formulaire.texte.value,
+  };
+  afficherAvis(enregistrerAvis(avis), document.querySelector('#liste-avis'));
+  formulaire.reset();
+});
+
 window.viderPanier = viderPanier;
 
 afficherProduits(produits, listeProduits, ajouterAuPanier);
+afficherAvis(lireAvis(), document.querySelector('#liste-avis'));
