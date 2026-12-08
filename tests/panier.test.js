@@ -8,8 +8,12 @@ test('Le total sans code promo', () => {
   assert.equal(calculerTotal(lignes, ''), 100);
 });
 
-test('Le code FIDELE10 de la newsletter donne 10 % de remise', () => {
-  assert.equal(calculerTotal(lignes, 'FIDELE10'), 90);
+test('Le code fidele10 donne 10 % de remise', () => {
+  assert.equal(calculerTotal(lignes, 'fidele10'), 90);
+});
+
+test('Le code est sensible à la casse', () => {
+  assert.equal(calculerTotal(lignes, 'FIDELE10'), 100);
 });
 
 test('Un code inconnu ne change rien', () => {
