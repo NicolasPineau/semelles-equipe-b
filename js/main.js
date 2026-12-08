@@ -2,7 +2,6 @@ import { produits, filtrerProduits, afficherProduits } from './catalogue.js';
 import { calculerTotal, formaterPrix } from './panier.js';
 
 const lignes = [];
-const TVA = 0.2;
 const listeProduits = document.querySelector('#liste-produits');
 
 function ajouterAuPanier(produit) {
@@ -12,7 +11,6 @@ function ajouterAuPanier(produit) {
   } else {
     lignes.push({ ...produit, quantite: 1 });
   }
-  console.log('panier', lignes);
   afficherPanier();
 }
 
@@ -46,7 +44,5 @@ document.querySelector('#btn-commander').addEventListener('click', () => {
   document.querySelector('#message').textContent = 'Merci ! Votre commande est enregistrée.';
   viderPanier();
 });
-
-window.viderPanier = viderPanier;
 
 afficherProduits(produits, listeProduits, ajouterAuPanier);
