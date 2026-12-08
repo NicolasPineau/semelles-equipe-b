@@ -1,5 +1,6 @@
 import { produits, filtrerProduits, afficherProduits } from './catalogue.js';
 import { calculerTotal, formaterPrix } from './panier.js';
+import { chargerStock } from './stock.js';
 
 const lignes = [];
 const TVA = 0.2;
@@ -47,6 +48,20 @@ document.querySelector('#btn-commander').addEventListener('click', () => {
   viderPanier();
 });
 
+async function afficherStock() {
+  try {
+    const stock = await chargerStock();
+    for (const produit of produits) {
+      produit.nom = stock[produit.id] < 5 ? `${produit.nom} (plus que ${stock[produit.id]})` : produit.nom;
+    }
+    afficherProduits(produits, listeProduits, ajouterAuPanier);
+afficherStock();
+  } catch (erreur) {
+    console.warn(erreur.message);
+  }
+}
+
 window.viderPanier = viderPanier;
 
 afficherProduits(produits, listeProduits, ajouterAuPanier);
+afficherStock();
